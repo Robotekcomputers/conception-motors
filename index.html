@@ -662,7 +662,7 @@ window.renderGrid = function renderGrid(){
     return `
     <div class="car-card reveal-scale${c.sold ? ' sold' : ''}" data-type="${c.type}" data-id="${c.id}" onclick="openDetails('${c.id}')" style="cursor:pointer">
       <div class="car-img-wrap">
-        ${mainImg ? `<img src="${mainImg}" alt="${c.year} ${c.make} ${c.model}" loading="lazy">` : '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.2);font-size:40px">&#128663;</div>'}
+        ${mainImg ? `<img src="${mainImg}" alt="${c.year} ${c.make} ${c.model}" loading="lazy">` : '<div style="height:100%;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:rgba(255,255,255,0.35)"><div style="font-size:44px">&#128247;</div><div style="font-size:14px;letter-spacing:1px;text-transform:uppercase"><span class="en" style="display:none">Photos coming soon</span><span class="es">Fotos pr&oacute;ximamente</span></div></div>'}
         <div class="car-badge">${c.badge}</div>
         ${c.sold ? '<div class="sold-ribbon"><span class="en" style="display:none">SOLD</span><span class="es">VENDIDO</span></div>' : ''}
         ${imgs.length > 1 ? `<div class="car-img-count">&#128247; ${imgs.length}</div>` : ''}
@@ -796,7 +796,7 @@ function openDetails(id){
     window._detCarouselIdx = 0;
     window._detCarouselTotal = imgs.length;
   } else {
-    imgWrap.innerHTML = `<div style="height:300px;display:flex;align-items:center;justify-content:center;font-size:60px;background:var(--surface);border-radius:12px 12px 0 0">&#128663;</div>`;
+    imgWrap.innerHTML = `<div style="height:300px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:var(--surface);border-radius:12px 12px 0 0;color:rgba(255,255,255,0.4)"><div style="font-size:56px">&#128247;</div><div style="font-size:15px;letter-spacing:1px;text-transform:uppercase">${isEs?'Fotos pr&oacute;ximamente':'Photos coming soon'}</div></div>`;
   }
 
   document.getElementById('detYear').textContent = c.year;
